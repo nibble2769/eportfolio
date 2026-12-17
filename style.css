@@ -24,13 +24,13 @@ a:hover{text-decoration-thickness:2px}
 
 /* Navigation */
 nav{position:sticky;top:0;z-index:10;background:rgba(21,33,43,.94);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
-nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 auto;padding:.85rem 1.5rem;max-width:1040px;overflow-x:auto;scrollbar-width:none}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 auto;padding:.85rem 1.5rem;max-width:1120px;overflow-x:auto;scrollbar-width:none}
 nav ul::-webkit-scrollbar{display:none}
 nav li{flex-shrink:0}
 nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
 nav a:hover,nav a:focus-visible{color:var(--text)}
 
-main{max-width:1040px;margin:0 auto;padding:0 1.5rem 4rem}
+main{max-width:1120px;margin:0 auto;padding:0 1.5rem 4rem}
 section{padding:3.5rem 0 1.5rem}
 section + section{border-top:1px solid var(--rule)}
 p,li{max-width:var(--measure)}
@@ -42,7 +42,18 @@ h2{font-size:1.75rem;line-height:1.2;margin:0 0 1.4rem}
 h3{font-size:1.15rem;line-height:1.35;margin:0 0 .35rem}
 
 /* Hero: the name, a brass rule, the headline */
-.hero{padding-top:4.5rem;padding-bottom:3rem}
+.hero{padding-top:5rem;padding-bottom:3.5rem;display:grid;grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;align-items:end}
+/* Key facts set out like the header block of an audit working paper */
+.facts{margin:0;border-top:2px solid var(--brass);border-bottom:1px solid var(--rule)}
+.facts div{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--muted);font-size:.82rem;margin-bottom:.15rem}
+.facts dd{margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.4;color:var(--text)}
+/* Every other section: heading in a left rail, content on the right */
+main > section:not(.hero){display:grid;grid-template-columns:12rem minmax(0,1fr);column-gap:3rem;align-items:start}
+main > section:not(.hero) > *{grid-column:2;margin-top:0}
+main > section:not(.hero) > h2{grid-column:1;grid-row:1 / span 20;position:sticky;top:4.25rem;font-size:1.5rem;margin:0;padding-top:.2rem}
+main > section:not(.hero) > h2::before{content:"";display:block;width:1.75rem;height:2px;background:var(--brass);margin-bottom:.8rem}
 .hero h1::after{content:"";display:block;width:4.5rem;height:3px;background:var(--brass);margin-top:1.1rem}
 .headline{font-family:var(--serif);font-size:1.4rem;font-size:clamp(1.2rem,2.4vw,1.5rem);line-height:1.45;color:var(--text);max-width:34em;margin:0 0 1rem}
 .meta{color:var(--muted);font-size:.9rem}
@@ -56,7 +67,9 @@ h3{font-size:1.15rem;line-height:1.35;margin:0 0 .35rem}
 .card ul{padding-left:1.15rem}
 .card li{margin-bottom:.3rem}
 .card .num{margin:0 0 .5rem;color:var(--brass);font-size:.85rem;font-weight:600;letter-spacing:.02em}
-#artefacts .grid{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+#artefacts .grid{grid-template-columns:1fr;gap:1.5rem}
+#artefacts .card{padding:1.6rem 1.75rem 1.3rem}
+#artefacts .card h3{font-size:1.3rem}
 
 /* Capability tags as audit tickmarks */
 .tag{display:inline-block;font-size:.8rem;line-height:1.3;color:var(--tick);background:var(--tick-bg);border:1px solid #2E5547;border-radius:3px;padding:.18rem .55rem;margin:.2rem .35rem .2rem 0}
@@ -69,7 +82,9 @@ blockquote.excerpt footer{font-size:.82rem;color:var(--muted);max-width:var(--me
 
 /* Poster: shown on a paper mat so the printed design reads on the dark page */
 figure{margin:1.1rem 0}
-figure img{display:block;max-width:100%;height:auto;background:#F4F1EA;padding:.5rem;border-radius:2px}
+figure img{display:block;width:100%;max-width:24rem;height:auto;background:#F4F1EA;padding:.5rem;border-radius:2px}
+.poster-link{display:inline-block;border-radius:2px}
+.poster-link:hover img{outline:2px solid var(--brass);outline-offset:2px}
 figcaption{font-size:.82rem;color:var(--muted);margin-top:.6rem}
 
 /* Capabilities table */
@@ -90,7 +105,15 @@ body > footer p{margin:0 auto}
 /* Leftover helper classes (kept for safety) */
 .tbd,.sug{background:#4A3B16;color:#F2DFA9;padding:0 .25rem;border-radius:3px}
 
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;row-gap:2rem}
+  .facts{max-width:34rem}
+  main > section:not(.hero){display:block}
+  main > section:not(.hero) > h2{position:static;margin:0 0 1.4rem;font-size:1.75rem}
+}
 @media (max-width:640px){
+  #artefacts .card{padding:1.3rem 1.2rem 1.1rem}
+  #artefacts .card h3{font-size:1.15rem}
   body{font-size:1rem}
   main{padding:0 1.1rem 3rem}
   nav ul{padding:.75rem 3rem .75rem 1.1rem;gap:1.2rem;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
@@ -109,6 +132,10 @@ body > footer p{margin:0 auto}
   :root{--bg:#fff;--surface:#fff;--rule:#bbb;--text:#000;--muted:#333;--brass:#000;--tick:#000;--tick-bg:#fff}
   body{background:#fff;color:#000;font-size:11pt}
   nav{display:none}
+  .hero,main > section:not(.hero){display:block}
+  main > section:not(.hero) > h2{position:static;margin:0 0 1rem}
+  .facts{margin-top:1.5rem;border-top-color:#000}
+  figure img{max-width:9cm}
   .card,table{border-color:#bbb;break-inside:avoid}
   nav ul{mask-image:none}
   ::selection{background:#ddd;color:#000}
