@@ -14,7 +14,7 @@
   --measure:68ch;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-color:var(--rule) var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;scrollbar-color:var(--rule) var(--bg)}
 ::selection{background:var(--brass);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.65;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -24,10 +24,10 @@ a:hover{text-decoration-thickness:2px}
 
 /* Navigation */
 nav{position:sticky;top:0;z-index:10;background:rgba(21,33,43,.94);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
-nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 auto;padding:.85rem 1.5rem;max-width:1120px;overflow-x:auto;scrollbar-width:none}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 auto;padding:.4rem 1.5rem;max-width:1120px;overflow-x:auto;scrollbar-width:none}
 nav ul::-webkit-scrollbar{display:none}
 nav li{flex-shrink:0}
-nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav a{display:inline-block;padding:.45rem 0;color:var(--muted);text-decoration:none;font-size:.92rem}
 nav a:hover,nav a:focus-visible{color:var(--text)}
 
 main{max-width:1120px;margin:0 auto;padding:0 1.5rem 4rem}
@@ -73,6 +73,17 @@ main > section:not(.hero) > h2::before{content:"";display:block;width:1.75rem;he
 #artefacts .card{padding:1.6rem 1.75rem 1.3rem}
 #artefacts .card h3{font-size:1.3rem}
 
+/* Artefact index: one line per artefact, linked to its card */
+.index{list-style:none;counter-reset:a;margin:0 0 1.75rem;padding:0;columns:2 19rem;column-gap:2.5rem}
+.index li{counter-increment:a;break-inside:avoid;padding:.45rem 0;border-top:1px solid var(--rule);font-size:.95rem;line-height:1.45}
+.index li::before{content:counter(a);display:inline-block;min-width:1.4rem;color:var(--brass);font-weight:600;font-variant-numeric:tabular-nums}
+.index .meta{display:block;padding-left:1.4rem;font-size:.82rem}
+
+/* Fixed slots on each card: evidence status, then reflection */
+.label{color:var(--brass);font-weight:600}
+.evidence{font-size:.92rem;color:var(--muted)}
+#artefacts .card:target{border-color:var(--brass)}
+
 /* Capability tags as audit tickmarks */
 .tag{display:inline-block;font-size:.8rem;line-height:1.3;color:var(--tick);background:var(--tick-bg);border:1px solid #2E5547;border-radius:3px;padding:.18rem .55rem;margin:.2rem .35rem .2rem 0}
 .tag::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4rem;vertical-align:-.06em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='%239FD0B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -104,21 +115,24 @@ td:first-child{width:32%}
 body > footer{color:var(--muted);font-size:.85rem;padding:2.5rem 1.5rem;text-align:center;border-top:1px solid var(--rule)}
 body > footer p{margin:0 auto}
 
-/* Leftover helper classes (kept for safety) */
-.tbd,.sug{background:#4A3B16;color:#F2DFA9;padding:0 .25rem;border-radius:3px}
-
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;row-gap:2rem}
   .facts{max-width:34rem}
   main > section:not(.hero){display:block}
   main > section:not(.hero) > h2{position:static;margin:0 0 1.4rem;font-size:1.75rem}
 }
+/* Narrow screens: the menu wraps instead of scrolling sideways, scrolls away with the page, and each link is a 44px target */
+@media (max-width:760px){
+  nav{position:static}
+  nav ul{flex-wrap:wrap;overflow:visible;gap:0 1.1rem;padding:.25rem 1.1rem}
+  nav a{padding:.7rem .1rem;min-height:44px}
+  html{scroll-padding-top:1rem}
+}
 @media (max-width:640px){
   #artefacts .card{padding:1.3rem 1.2rem 1.1rem}
   #artefacts .card h3{font-size:1.15rem}
   body{font-size:1rem}
   main{padding:0 1.1rem 3rem}
-  nav ul{padding:.75rem 3rem .75rem 1.1rem;gap:1.2rem;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
   section{padding:2.5rem 0 1rem}
   .hero{padding-top:3rem}
   #artefacts .grid,.grid{grid-template-columns:1fr}
@@ -139,9 +153,10 @@ body > footer p{margin:0 auto}
   .facts{margin-top:1.5rem;border-top-color:#000}
   figure img{max-width:9cm}
   .card,table{border-color:#bbb;break-inside:avoid}
-  nav ul{mask-image:none}
   ::selection{background:#ddd;color:#000}
   .tag{border-color:#999}
+  .index{columns:2}
+  .label{color:#000}
   .tag::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
   blockquote.excerpt p{color:#000}
   a{color:#000}
