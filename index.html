@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <meta name="theme-color" content="#18241F">
 <title>Nguyen Quang Tue | ePortfolio</title>
 <meta name="description" content="ePortfolio of a final-year RMIT Bachelor of Business student preparing for a graduate audit role.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -24,6 +25,7 @@
     <li><a href="#capabilities">Capabilities</a></li>
     <li><a href="#plan">Next steps</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="theme-item"><button type="button" class="theme-toggle" id="theme-toggle" hidden>Light theme</button></li>
   </ul>
 </nav>
 
@@ -266,5 +268,22 @@
   <p>© 2026 Nguyen Quang Tue. Built in HTML and CSS with AI assistance.</p>
 </footer>
 
+<script>
+(function(){
+  var b=document.getElementById("theme-toggle"),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
+  if(!b)return;
+  function set(t,save){
+    r.setAttribute("data-theme",t);
+    var next=t==="light"?"dark":"light";
+    b.textContent=next==="light"?"Light theme":"Dark theme";
+    b.setAttribute("aria-label","Switch to "+next+" theme");
+    if(m)m.setAttribute("content",t==="light"?"#F6F2E8":"#18241F");
+    if(save){try{localStorage.setItem("theme",t)}catch(e){}}
+  }
+  set(r.getAttribute("data-theme")==="light"?"light":"dark",false);
+  b.hidden=false;
+  b.addEventListener("click",function(){set(r.getAttribute("data-theme")==="light"?"dark":"light",true)});
+})();
+</script>
 </body>
 </html>
