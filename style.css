@@ -14,7 +14,8 @@
   --measure:68ch;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-color:var(--rule) var(--bg)}
+::selection{background:var(--brass);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.65;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
 a{color:var(--brass);text-underline-offset:.18em;text-decoration-thickness:1px}
@@ -48,7 +49,10 @@ h3{font-size:1.15rem;line-height:1.35;margin:0 0 .35rem}
 
 /* Grids and panels */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
-.card{background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--brass);border-radius:4px;padding:1.3rem 1.35rem 1.1rem}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.3rem 1.35rem 1.1rem}
+/* Education and experience read as ledger rows, so the artefacts are the only panels */
+#education .card,#experience .card{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;padding:1.1rem 0 .4rem}
+#education .grid,#experience .grid{column-gap:2.5rem;row-gap:.5rem}
 .card ul{padding-left:1.15rem}
 .card li{margin-bottom:.3rem}
 .card .num{margin:0 0 .5rem;color:var(--brass);font-size:.85rem;font-weight:600;letter-spacing:.02em}
@@ -56,7 +60,7 @@ h3{font-size:1.15rem;line-height:1.35;margin:0 0 .35rem}
 
 /* Capability tags as audit tickmarks */
 .tag{display:inline-block;font-size:.8rem;line-height:1.3;color:var(--tick);background:var(--tick-bg);border:1px solid #2E5547;border-radius:3px;padding:.18rem .55rem;margin:.2rem .35rem .2rem 0}
-.tag::before{content:"\2713";font-weight:700;margin-right:.35rem}
+.tag::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4rem;vertical-align:-.06em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='%239FD0B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* Excerpts from assessed work */
 blockquote.excerpt{margin:1.1rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--brass)}
@@ -89,7 +93,7 @@ body > footer p{margin:0 auto}
 @media (max-width:640px){
   body{font-size:1rem}
   main{padding:0 1.1rem 3rem}
-  nav ul{padding:.75rem 1.1rem;gap:1.2rem}
+  nav ul{padding:.75rem 3rem .75rem 1.1rem;gap:1.2rem;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
   section{padding:2.5rem 0 1rem}
   .hero{padding-top:3rem}
   #artefacts .grid,.grid{grid-template-columns:1fr}
@@ -106,7 +110,10 @@ body > footer p{margin:0 auto}
   body{background:#fff;color:#000;font-size:11pt}
   nav{display:none}
   .card,table{border-color:#bbb;break-inside:avoid}
+  nav ul{mask-image:none}
+  ::selection{background:#ddd;color:#000}
   .tag{border-color:#999}
+  .tag::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
   blockquote.excerpt p{color:#000}
   a{color:#000}
   a[href^="mailto"]::after{content:""}
