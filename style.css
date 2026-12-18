@@ -51,6 +51,11 @@ a{color:var(--brass);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
 
+/* Skip link: hidden until focused with the keyboard */
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:30;padding:.6rem 1rem;background:var(--surface);color:var(--text);border:1px solid var(--brass);border-radius:4px;text-decoration:none;font-size:.95rem}
+.skip-link:focus{top:.5rem}
+main:focus{outline:none}
+
 /* Navigation */
 nav{position:sticky;top:0;z-index:10;background:var(--nav-bg);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
 nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 auto;padding:.4rem 1.5rem;max-width:1120px;overflow-x:auto;scrollbar-width:none}
@@ -173,6 +178,12 @@ body > footer p{margin:0 auto}
   main > section:not(.hero) > h2{position:static;margin:0 0 1.4rem;font-size:1.75rem}
 }
 /* Narrow screens: the menu wraps instead of scrolling sideways, scrolls away with the page, and each link is a 44px target */
+/* Medium widths: wrap the menu so no link is hidden off the right edge */
+@media (max-width:960px){
+  nav ul{flex-wrap:wrap;overflow:visible;gap:0 1.1rem}
+  html{scroll-padding-top:6.5rem}
+  main > section:not(.hero) > h2{top:6.25rem}
+}
 @media (max-width:760px){
   nav{position:static}
   nav ul{flex-wrap:wrap;overflow:visible;gap:0 1.1rem;padding:.25rem 1.1rem}
@@ -209,7 +220,7 @@ main section[tabindex="-1"]:focus{outline:none}
   :root{--tick-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--req-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='3.6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");--caret-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 9L6 3l3.5 6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
   .timeline li::before{background:var(--caret-svg) center/10px no-repeat,#fff}
   .wp{border-bottom-color:#000}
-  nav{display:none}
+  nav,.skip-link{display:none}
   .hero,main > section:not(.hero){display:block}
   main > section:not(.hero) > h2{position:static;margin:0 0 1rem}
   .facts{margin-top:1.5rem;border-top-color:#000}
