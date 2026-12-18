@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -290,12 +290,17 @@
   }
   set(r.getAttribute("data-theme")==="light"?"light":"dark",false);
   b.hidden=false;
-  b.addEventListener("click",function(){set(r.getAttribute("data-theme")==="light"?"dark":"light",true)});
+  b.addEventListener("click",function(){
+    var next=r.getAttribute("data-theme")==="light"?"dark":"light";
+    var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(document.startViewTransition&&!still)document.startViewTransition(function(){set(next,true)});
+    else set(next,true);
+  });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js" defer></script>
-<script src="motion.js?v=4" defer></script>
+<script src="motion.js?v=5" defer></script>
 </body>
 </html>
