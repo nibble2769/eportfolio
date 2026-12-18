@@ -31,7 +31,8 @@
         if (!target) return;
         e.preventDefault();
         var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-        lenis.scrollTo(target, { offset: -pad });
+        var y = target.getBoundingClientRect().top + window.scrollY - pad;
+        lenis.scrollTo(Math.max(0, y));
         if (history.pushState) history.pushState(null, "", "#" + id);
         if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
         target.focus({ preventScroll: true });
