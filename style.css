@@ -14,6 +14,7 @@
   --measure:68ch;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --ledger:rgba(234,230,218,.035);
+  --ease-out:cubic-bezier(.23,1,.32,1);
   --nav-bg:rgba(24,36,31,.94);
   --tag-border:#365A43;
   --plan-border:#5C5238;
@@ -48,7 +49,7 @@ html{scroll-behavior:smooth;scroll-padding-top:4.5rem;scrollbar-color:var(--rule
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.65;color:var(--text);background-color:var(--bg);-webkit-font-smoothing:antialiased}
 a{color:var(--brass);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration-thickness:2px}}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
 
 /* Skip link: hidden until focused with the keyboard */
@@ -62,16 +63,27 @@ nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 auto;padding:.4rem 1.5re
 nav ul::-webkit-scrollbar{display:none}
 nav li{flex-shrink:0}
 nav a{display:inline-block;padding:.45rem 0;color:var(--muted);text-decoration:none;font-size:.92rem}
-nav a:hover,nav a:focus-visible{color:var(--text)}
+nav a{transition:color .15s ease}
+nav a:focus-visible{color:var(--text)}
+@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--text)}}
 /* Section in view: brighter text, and on wide screens a brass mark resting on the menu rule */
 nav a{position:relative}
 nav a[aria-current]{color:var(--text)}
-@media (min-width:961px){nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.4rem;height:2px;background:var(--brass)}}
+@media (min-width:961px){
+  nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.4rem;height:2px;background:var(--brass);transition:opacity .15s ease}
+  @starting-style{nav a[aria-current]::after{opacity:0}}
+}
 /* Theme toggle: last item in the menu, 44px tall without making the bar taller */
 nav li.theme-item{margin-left:auto}
 .theme-toggle{display:inline-flex;align-items:center;min-height:44px;margin:-.3rem 0;padding:0 .1rem;background:none;border:0;color:var(--muted);font:inherit;font-size:.92rem;cursor:pointer}
 .theme-toggle::before{content:"";width:.8em;height:.8em;margin-right:.45rem;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
-.theme-toggle:hover,.theme-toggle:focus-visible{color:var(--text)}
+/* Pressed: a slight scale so the button answers the click */
+.theme-toggle{transition:color .15s ease,transform .16s var(--ease-out)}
+.theme-toggle:active{transform:scale(.97)}
+.theme-toggle:focus-visible{color:var(--text)}
+@media (hover:hover) and (pointer:fine){.theme-toggle:hover{color:var(--text)}}
+/* Theme change crossfades instead of cutting (View Transitions, where the browser has them) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}
 .theme-toggle[hidden]{display:none}
 
 main{max-width:1120px;margin:0 auto;padding:0 1.5rem 4rem}
@@ -164,7 +176,7 @@ blockquote.excerpt footer{font-size:.82rem;color:var(--muted);max-width:var(--me
 figure{margin:1.1rem 0}
 figure img{display:block;width:100%;height:auto;aspect-ratio:auto 1000/1414;background:#F4F1EA;padding:.5rem;border-radius:2px}
 .poster-link{display:block;width:100%;max-width:24rem;border-radius:2px}
-.poster-link:hover img{outline:2px solid var(--brass);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.poster-link:hover img{outline:2px solid var(--brass);outline-offset:2px}}
 figcaption{font-size:.82rem;color:var(--muted);margin-top:.6rem}
 
 /* Capabilities table */
@@ -246,7 +258,7 @@ main section[tabindex="-1"]:focus{outline:none}
   .tag-plan,.tag-req{background:#fff;color:#000}
   .index{columns:2}
   .label{color:#000}
-  .tm{clip-path:none !important}
+  .tm,figure img{clip-path:none !important}
   .card .num .wpref{border-color:#000}
   blockquote.excerpt p{color:#000}
   a{color:#000}

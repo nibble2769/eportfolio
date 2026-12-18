@@ -82,7 +82,7 @@
 
     }
 
-    /* 2. Reveals: text fades up, the poster slides in. The hero and contact stay static. */
+    /* 2. Reveals: text fades up, the poster is uncovered top to bottom. The hero and contact stay static. */
     var textTargets = gsap.utils.toArray(
       "main > section:not(.hero):not(#contact) > h2," +
       "main > section:not(.hero):not(#contact) > p," +
@@ -105,20 +105,21 @@
     figures.forEach(function (el) { el.classList.add("js-reveal"); });
 
     if (textTargets.length) gsap.set(textTargets, { opacity: 0, y: 12 });
-    if (figures.length) gsap.set(figures, { opacity: 0, x: -20 });
+    var posters = figures.map(function (f) { return f.querySelector("img") || f; });
+    if (posters.length) gsap.set(posters, { clipPath: "inset(0% 0% 100% 0%)" });
 
     if (textTargets.length) ScrollTrigger.batch(textTargets, {
       start: "top 92%",
       once: true,
       onEnter: function (batch) {
-        gsap.to(batch, { opacity: 1, y: 0, duration: 0.4, ease: "power1.out", stagger: 0.04, overwrite: true, clearProps: "opacity,transform" });
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out", stagger: 0.04, overwrite: true, clearProps: "opacity,transform" });
       }
     });
-    figures.forEach(function (fig) {
+    figures.forEach(function (fig, i) {
       ScrollTrigger.create({
-        trigger: fig, start: "top 88%", once: true,
+        trigger: fig, start: "top 85%", once: true,
         onEnter: function () {
-          gsap.to(fig, { opacity: 1, x: 0, duration: 0.55, ease: "power2.out", overwrite: true, clearProps: "opacity,transform" });
+          gsap.to(posters[i], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power3.inOut", overwrite: true, clearProps: "clipPath" });
         }
       });
     });
@@ -132,14 +133,15 @@
       ScrollTrigger.create({
         trigger: table, start: "top 70%", once: true,
         onEnter: function () {
-          gsap.to(ticks, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "power3.out", stagger: 0.14, delay: 0.25, overwrite: true, clearProps: "clipPath" });
+          gsap.to(ticks, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "power3.out", stagger: 0.1, delay: 0.2, overwrite: true, clearProps: "clipPath" });
         }
       });
     }
 
     /* Printing or saving as PDF always shows everything */
     var showAll = function () {
-      gsap.set(textTargets.concat(figures), { clearProps: "opacity,transform" });
+      gsap.set(textTargets, { clearProps: "opacity,transform" });
+      if (posters.length) gsap.set(posters, { clearProps: "clipPath" });
       if (ticks.length) gsap.set(ticks, { clearProps: "clipPath" });
     };
     window.addEventListener("beforeprint", showAll);
@@ -150,6 +152,7 @@
       if (onAnchorClick) document.removeEventListener("click", onAnchorClick);
       if (lenis) { gsap.ticker.remove(raf); gsap.ticker.lagSmoothing(500, 33); lenis.destroy(); }
       textTargets.concat(figures).forEach(function (el) { el.classList.remove("js-reveal"); });
+      if (posters.length) gsap.set(posters, { clearProps: "clipPath" });
       if (ticks.length) gsap.set(ticks, { clearProps: "clipPath" });
     };
   });
