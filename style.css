@@ -195,7 +195,14 @@ body > footer p{margin:0 auto}
 }
 
 /* Print: paper colours, no navigation */
+/* Lenis smooth scrolling (only active when motion.js runs) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth iframe{pointer-events:none}
+main section[tabindex="-1"]:focus{outline:none}
 @media print{
+  .js-reveal{opacity:1 !important;transform:none !important}
   :root{--bg:#fff;--surface:#fff;--rule:#bbb;--text:#000;--muted:#333;--brass:#000;--tick:#000;--tick-bg:#fff}
   body{background:#fff;color:#000;font-size:11pt}
   :root{--tick-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--req-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='3.6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");--caret-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 9L6 3l3.5 6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
