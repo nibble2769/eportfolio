@@ -1,3 +1,44 @@
+/* Menu: mark the section in view (aria-current). Plain DOM, so it works
+   without the CDN scripts and with "reduce motion" switched on. */
+(function () {
+  "use strict";
+  var pairs = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'))
+    .map(function (a) { return { a: a, s: document.getElementById(a.getAttribute("href").slice(1)) }; })
+    .filter(function (p) { return p.s; });
+  if (!pairs.length) return;
+  var current = null, pinned = null, queued = false;
+  function pairFor(id) {
+    for (var i = 0; i < pairs.length; i++) { if (pairs[i].s.id === id) return pairs[i]; }
+    return null;
+  }
+  function update() {
+    queued = false;
+    var doc = document.documentElement, line = window.innerHeight * 0.3, active = pinned;
+    /* At the very bottom the last, short section (Contact) can never reach the line */
+    if (!active && window.scrollY + window.innerHeight >= doc.scrollHeight - 2) active = pairs[pairs.length - 1];
+    else if (!active) for (var i = 0; i < pairs.length; i++) { if (pairs[i].s.getBoundingClientRect().top <= line) active = pairs[i]; }
+    if (active === current) return;
+    if (current) current.a.removeAttribute("aria-current");
+    if (active) active.a.setAttribute("aria-current", "location");
+    current = active;
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
+  /* A menu choice, or the section named in the address on arrival, stays marked until
+     the reader scrolls themselves: near the bottom, Next steps and Contact share one scroll position. */
+  function unpin() { if (pinned) { pinned = null; queue(); } }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('nav a[href^="#"]');
+    if (a) { pinned = pairFor(a.getAttribute("href").slice(1)); queue(); }
+  });
+  window.addEventListener("wheel", unpin, { passive: true });
+  window.addEventListener("pointerdown", unpin, { passive: true });
+  window.addEventListener("keydown", function (e) { if (/^(Arrow|Page|Home|End| |Spacebar)/.test(e.key)) unpin(); });
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  if (location.hash.length > 1) pinned = pairFor(decodeURIComponent(location.hash.slice(1)));
+  update();
+})();
+
 /* Scroll motion: GSAP ScrollTrigger reveals and Lenis smooth scrolling.
    Progressive enhancement only. If a CDN script fails, or the reader has
    "reduce motion" switched on, nothing here runs and the page stays fully visible. */
@@ -82,9 +123,24 @@
       });
     });
 
+    /* 3. The one authored moment: the capabilities table is ticked off row by row,
+       as a reviewer ticks a working paper. Skipped if the table is already in view. */
+    var table = document.querySelector("#capabilities table");
+    var ticks = table && belowFold(table) ? gsap.utils.toArray("#capabilities td .tm") : [];
+    if (ticks.length) {
+      gsap.set(ticks, { clipPath: "inset(0% 100% 0% 0%)" });
+      ScrollTrigger.create({
+        trigger: table, start: "top 70%", once: true,
+        onEnter: function () {
+          gsap.to(ticks, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "power3.out", stagger: 0.14, delay: 0.25, overwrite: true, clearProps: "clipPath" });
+        }
+      });
+    }
+
     /* Printing or saving as PDF always shows everything */
     var showAll = function () {
       gsap.set(textTargets.concat(figures), { clearProps: "opacity,transform" });
+      if (ticks.length) gsap.set(ticks, { clearProps: "clipPath" });
     };
     window.addEventListener("beforeprint", showAll);
 
@@ -94,6 +150,7 @@
       if (onAnchorClick) document.removeEventListener("click", onAnchorClick);
       if (lenis) { gsap.ticker.remove(raf); gsap.ticker.lagSmoothing(500, 33); lenis.destroy(); }
       textTargets.concat(figures).forEach(function (el) { el.classList.remove("js-reveal"); });
+      if (ticks.length) gsap.set(ticks, { clearProps: "clipPath" });
     };
   });
 })();
