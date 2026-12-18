@@ -49,13 +49,24 @@
     );
     var figures = gsap.utils.toArray("main figure");
 
+    /* Leave alone anything already on screen (or above it) when the page opens,
+       including when it opens straight to a section (#artefact-5), so the first
+       view is never blank while the animation waits to start. */
+    var pad0 = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    var hashEl = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    var viewTop = hashEl ? hashEl.getBoundingClientRect().top + window.scrollY - pad0 : window.scrollY;
+    var fold = viewTop + window.innerHeight * 0.92;
+    var belowFold = function (el) { return el.getBoundingClientRect().top + window.scrollY > fold; };
+    textTargets = textTargets.filter(belowFold);
+    figures = figures.filter(belowFold);
+
     textTargets.forEach(function (el) { el.classList.add("js-reveal"); });
     figures.forEach(function (el) { el.classList.add("js-reveal"); });
 
-    gsap.set(textTargets, { opacity: 0, y: 12 });
-    gsap.set(figures, { opacity: 0, x: -20 });
+    if (textTargets.length) gsap.set(textTargets, { opacity: 0, y: 12 });
+    if (figures.length) gsap.set(figures, { opacity: 0, x: -20 });
 
-    ScrollTrigger.batch(textTargets, {
+    if (textTargets.length) ScrollTrigger.batch(textTargets, {
       start: "top 92%",
       once: true,
       onEnter: function (batch) {

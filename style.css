@@ -178,11 +178,9 @@ body > footer p{margin:0 auto}
   main > section:not(.hero) > h2{position:static;margin:0 0 1.4rem;font-size:1.75rem}
 }
 /* Narrow screens: the menu wraps instead of scrolling sideways, scrolls away with the page, and each link is a 44px target */
-/* Medium widths: wrap the menu so no link is hidden off the right edge */
+/* Medium widths: if the menu ever runs out of room (larger text), wrap it instead of hiding links */
 @media (max-width:960px){
   nav ul{flex-wrap:wrap;overflow:visible;gap:0 1.1rem}
-  html{scroll-padding-top:6.5rem}
-  main > section:not(.hero) > h2{top:6.25rem}
 }
 @media (max-width:760px){
   nav{position:static}
